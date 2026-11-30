@@ -35,16 +35,16 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
 ) {
     res.cookie('refreshToken', service.tokens.refreshToken, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        secure: process.env.NODE_ENV === 'development',
+        sameSite: process.env.NODE_ENV === 'development' ? 'none' : 'lax',
         maxAge: 7 * 24 * 60 * 60 * 1000,
         path: '/'
     });
 
     res.cookie('accessToken', service.tokens.accessToken, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        secure: process.env.NODE_ENV === 'development',
+        sameSite: process.env.NODE_ENV === 'development' ? 'none' : 'lax',
         maxAge: 15 * 60 * 1000,
         path: '/'
     });
@@ -63,15 +63,15 @@ export const logoutAdmin = async (req: Request, res: Response, next: NextFunctio
 
         res.clearCookie('refreshToken', {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+            secure: process.env.NODE_ENV === 'development',
+            sameSite: process.env.NODE_ENV === 'development' ? 'none' : 'lax',
             path: '/'
         });
 
         res.clearCookie('accessToken', {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+            secure: process.env.NODE_ENV === 'development',
+            sameSite: process.env.NODE_ENV === 'development' ? 'none' : 'lax',
             path: '/'
         });
 
