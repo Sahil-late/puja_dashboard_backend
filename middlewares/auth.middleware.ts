@@ -1,3 +1,6 @@
+import type{ Request, Response, NextFunction } from 'express';
+import { verifyAccessToken } from '../utils/tokens.js';
+
 export const authenticate = (
     req: Request,
     res: Response,
