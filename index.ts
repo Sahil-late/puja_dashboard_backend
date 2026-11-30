@@ -15,8 +15,8 @@ import path from 'path';
 
 dotenv.config();
 const app = express();
-
-app.use(cors({origin: ['http://localhost:5173',process.env.FRONTEND_URI],credentials:true}));
+const FRONTEND:string = process.env.FRONTEND_URI
+app.use(cors({origin: ['http://localhost:5173',`${FRONTEND}`],credentials:true}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
