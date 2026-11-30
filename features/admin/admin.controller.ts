@@ -13,9 +13,9 @@ declare global {
 
 export const addAdmin = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        //const id = req.adminId
+        const id = req.adminId
         const { email, password, admin } = req.body;
-        const service = await addAdminServ(email, password, admin)
+        const service = await addAdminServ(email, password, admin, id)
         return res.status(service.status).json({ msg: service.msg })
     } catch (err) {
         next(err)
