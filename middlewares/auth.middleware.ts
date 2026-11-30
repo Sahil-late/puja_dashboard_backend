@@ -23,7 +23,7 @@ export const authenticate = (
 
     } catch (error) {
         return res.status(401).json({
-            msg: 'Access token expired or invalid'
+            msg: `Access token expired or invalid ${error}`
         });
     }
 };
