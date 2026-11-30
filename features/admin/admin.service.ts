@@ -3,18 +3,18 @@ import bcrypt from 'bcrypt'
 import connectDB from '../../lib/connectDB.js'
 import { generateAccessToken, generateRefreshToken } from '../../utils/tokens.js'
 
-export const addAdminServ = async (email: string, password: string, admin: boolean, id: string) => {
+export const addAdminServ = async (email: string, password: string, admin: boolean) => {
     try {
         await connectDB();
 
-        const Auth = await Login.findOne({ _id: id });
+        // const Auth = await Login.findOne({ _id: id });
 
-        if (!Auth.admin) {
-            return {
-                status: 400,
-                msg: 'you cant do this sorry'
-            };
-        }
+        // if (!Auth.admin) {
+        //     return {
+        //         status: 400,
+        //         msg: 'you cant do this sorry'
+        //     };
+        // }
         const exists = await Login.findOne({ email });
 
         if (exists) {
