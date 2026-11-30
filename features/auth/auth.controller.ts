@@ -18,8 +18,8 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
         if (service.status === 201) {
             res.cookie('accessToken', service?.accessToken!, {
                httpOnly: true,
-               secure: process.env.NODE_ENV === 'production',
-               sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+               secure: process.env.NODE_ENV === 'development',
+               sameSite: process.env.NODE_ENV === 'development' ? 'none' : 'lax',
                maxAge: 5 * 60 * 1000,
                path: '/'
             });
