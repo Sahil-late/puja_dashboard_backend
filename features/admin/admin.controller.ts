@@ -1,5 +1,15 @@
 import type { Request, Response, NextFunction } from "express"
 import { addAdminServ, loginAdminServ, updateProfileServ, ProfileServ, changePasswordServ } from './admin.service.js'
+import 'express';
+
+declare global {
+    namespace Express {
+        interface Request {
+            adminId: string;
+        }
+    }
+}
+
 
 export const addAdmin = async (req: Request, res: Response, next: NextFunction) => {
     try {

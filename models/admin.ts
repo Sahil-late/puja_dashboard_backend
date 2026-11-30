@@ -1,6 +1,6 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-const LoginSchema = new mongoose.Schema(
+const LoginSchema = new Schema(
   {
     name: {
       type: String,

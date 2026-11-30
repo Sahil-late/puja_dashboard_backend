@@ -1,7 +1,7 @@
 import Booking from '../../models/booking.js'
 import connectDB from '../../lib/connectDB.js'
 
-const updateBookingServ = async (id: string, status: string) => {
+const updateBookingServ = async (id: any, status: any) => {
     try {
         await connectDB()
         const update = await Booking.updateOne({ bookingId: id }, {

@@ -1,12 +1,8 @@
 import type{ Request, Response, NextFunction } from 'express';
 import { verifyAccessToken } from '../utils/tokens.js';
 
-export interface AuthRequest extends Request {
-    adminId?: string;
-}
-
 export const authenticate = (
-    req: AuthRequest,
+    req: Request,
     res: Response,
     next: NextFunction
 ) => {

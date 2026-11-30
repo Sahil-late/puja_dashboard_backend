@@ -38,13 +38,13 @@ export const getPujasService = async () => {
 };
 
 
-export const updatePujaService = async (id:string,status:string) => {
+export const updatePujaService = async (id:any,status:any) => {
     return await Puja.updateOne({_id:id},{$set:{
         status:status
     }})
 };
 
 
-export const deletePujaService = async (id:string) => {
+export const deletePujaService = async (id:any) => {
     return await Puja.deleteOne({_id:id})
 };
