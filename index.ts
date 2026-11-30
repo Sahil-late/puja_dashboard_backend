@@ -16,7 +16,7 @@ import path from 'path';
 dotenv.config();
 const app = express();
 const frontendURL = process.env.FRONTEND_URL;
-
+console.log(frontendURL)
 if (!frontendURL) {
     throw new Error('FRONTEND_URL is missing');
 }
