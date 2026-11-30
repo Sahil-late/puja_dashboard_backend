@@ -50,7 +50,7 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
     });
 }
 
-        if(!service.tokens) return res.status(400).json({msg})
+        if(!service.tokens) return res.status(400).json({mag:service.msg})
         return res.status(service.status).json({ msg: service.msg, location: service.location })
     } catch (err) {
         next(err)
