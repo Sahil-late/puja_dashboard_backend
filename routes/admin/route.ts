@@ -6,7 +6,7 @@ import {Login} from '../../models/admin.js'
 
 const router = express.Router()
 
-router.post('/add',authenticate,addAdmin)
+router.post('/add',addAdmin)
 router.post('/login',loginAdmin)
 router.get('/logout',authenticate,logoutAdmin)
 router.get('/',async(req,res)=>{
