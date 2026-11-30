@@ -1,13 +1,17 @@
-import type{ Request, Response, NextFunction } from 'express';
-import { verifyAccessToken } from '../utils/tokens.js';
-
 export const authenticate = (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
     try {
-        const accessToken = req?.cookies?.accessToken;        
+        const accessToken = req.cookies?.accessToken;
+
+        if (!accessToken) {
+            return res.status(401).json({
+                msg: 'Access token missing'
+            });
+        }
+
         const decoded = verifyAccessToken(accessToken);
 
         if (
@@ -18,12 +22,15 @@ export const authenticate = (
                 msg: 'Invalid access token'
             });
         }
-        req.adminId = decoded.sub;                
+
+        req.adminId = decoded.sub;
         next();
 
     } catch (error) {
+        console.error('JWT Error:', error);
+
         return res.status(401).json({
-            msg: `Access token expired or invalid ${error}`
+            msg: 'Access token expired or invalid'
         });
     }
 };
