@@ -29,22 +29,25 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
         const { email, password } = req.body;
         const service = await loginAdminServ(email, password)
         if (service.status === 201) {
-            res.cookie('refreshToken', service?.tokens?.refreshToken, {
-                httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
-                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-                maxAge: 7 * 24 * 60 * 60 * 1000,
-                path: '/'
-            });
+    console.log('Access token generated:', !!service.tokens?.accessToken);
+    console.log('Refresh token generated:', !!service.tokens?.refreshToken);
 
-            res.cookie('accessToken', service?.tokens?.accessToken, {
-                httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
-                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-                maxAge: 5 * 60 * 1000,
-                path: '/'
-            });
-        }
+    res.cookie('refreshToken', service.tokens.refreshToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        path: '/'
+    });
+
+    res.cookie('accessToken', service.tokens.accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        maxAge: 15 * 60 * 1000,
+        path: '/'
+    });
+}
 
         return res.status(service.status).json({ msg: service.msg, location: service.location })
     } catch (err) {
