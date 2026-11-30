@@ -32,7 +32,7 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
     console.log('Access token generated:', !!service.tokens?.accessToken);
     console.log('Refresh token generated:', !!service.tokens?.refreshToken);
     if(!service.tokens.refreshToken || !service.tokens.accessToken) return res.status(400).json('this is a problem')
-    res.cookie('refreshToken', service.tokens.refreshToken!, {
+    res.cookie('refreshToken', service?.tokens?.refreshToken!, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
@@ -40,7 +40,7 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
         path: '/'
     });
 
-    res.cookie('accessToken', service.tokens.accessToken!, {
+    res.cookie('accessToken', service?.tokens?.accessToken!, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
