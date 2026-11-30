@@ -32,7 +32,7 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
             res.cookie('refreshToken', service?.tokens?.refreshToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'lax',
+                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
                 maxAge: 7 * 24 * 60 * 60 * 1000,
                 path: '/'
             });
@@ -40,7 +40,7 @@ export const loginAdmin = async (req: Request, res: Response, next: NextFunction
             res.cookie('accessToken', service?.tokens?.accessToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'lax',
+                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
                 maxAge: 5 * 60 * 1000,
                 path: '/'
             });
